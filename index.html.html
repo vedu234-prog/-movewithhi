@@ -1,0 +1,2577 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoveWithHi!! - Studio de Pilates</title>
+    
+    <!-- PWA Meta Tags -->
+    <meta name="description" content="Studio profesional de pilates en San José, Costa Rica. Reserva tus clases online con Hillary Durán.">
+    <meta name="theme-color" content="#9CAF88">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="MoveWithHi!!">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- Icons -->
+    <link rel="icon" type="image/svg+xml" href="icon-192.svg">
+    <link rel="apple-touch-icon" href="icon-192.svg">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Lato:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --cream: #FAF7F2;
+            --white: #FFFFFF;
+            --sage: #9CAF88;
+            --sage-light: #C8D5B9;
+            --sage-dark: #7A9B6C;
+            --pink: #E8B4B8;
+            --pink-light: #F5D6D9;
+            --beige: #D4C4B0;
+            --beige-light: #E8DED2;
+            --gray: #6B6B6B;
+            --gray-light: #A8A8A8;
+            --dark: #3A3A3A;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: var(--cream);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 400;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(250, 247, 242, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: var(--sage-dark);
+            font-family: 'Playfair Display', serif;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--gray);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 300;
+            transition: color 0.3s;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links a:hover {
+            color: var(--sage-dark);
+        }
+
+        /* Hamburger Menu */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            z-index: 101;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--sage-dark);
+            margin: 3px 0;
+            transition: all 0.3s;
+            border-radius: 3px;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(8px, 8px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -6px);
+        }
+
+        /* Floating WhatsApp Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+            z-index: 999;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 30px rgba(37, 211, 102, 0.6);
+        }
+
+        .whatsapp-float svg {
+            width: 35px;
+            height: 35px;
+        }
+
+        /* Breadcrumbs */
+        .breadcrumbs {
+            background: var(--white);
+            padding: 1rem 0;
+            margin-bottom: 2rem;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .breadcrumbs.active {
+            display: block;
+        }
+
+        .breadcrumb-container {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb-item {
+            color: var(--gray-light);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .breadcrumb-item:hover {
+            color: var(--sage-dark);
+        }
+
+        .breadcrumb-item.active {
+            color: var(--sage-dark);
+            font-weight: 500;
+        }
+
+        .breadcrumb-separator {
+            color: var(--gray-light);
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            display: none;
+        }
+
+        .progress-container.active {
+            display: block;
+        }
+
+        .progress-steps {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin-bottom: 1rem;
+        }
+
+        .progress-line {
+            position: absolute;
+            top: 20px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--beige-light);
+            z-index: 0;
+        }
+
+        .progress-line-fill {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            background: var(--sage);
+            transition: width 0.5s ease;
+            width: 0%;
+        }
+
+        .progress-step {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            flex: 1;
+        }
+
+        .progress-step-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--white);
+            border: 3px solid var(--beige-light);
+            margin: 0 auto 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 500;
+            color: var(--gray-light);
+            transition: all 0.3s;
+        }
+
+        .progress-step.active .progress-step-circle {
+            background: var(--sage);
+            border-color: var(--sage);
+            color: var(--white);
+        }
+
+        .progress-step.completed .progress-step-circle {
+            background: var(--sage-dark);
+            border-color: var(--sage-dark);
+            color: var(--white);
+        }
+
+        .progress-step-label {
+            font-size: 0.85rem;
+            color: var(--gray-light);
+            font-weight: 300;
+        }
+
+        .progress-step.active .progress-step-label {
+            color: var(--sage-dark);
+            font-weight: 500;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(156, 175, 136, 0.95) 0%, rgba(232, 180, 184, 0.95) 100%), url('pilates-foam-roller.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            padding: 8rem 2rem 4rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(156, 175, 136, 0.85) 0%, rgba(232, 180, 184, 0.85) 100%);
+            z-index: 0;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="2" cy="2" r="1" fill="%23FFFFFF" opacity="0.1"/></svg>');
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 700px;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--white);
+            font-weight: 400;
+            letter-spacing: 2px;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            color: var(--white);
+            margin-bottom: 3rem;
+            font-weight: 300;
+            line-height: 1.8;
+            animation: fadeInUp 1s ease 0.2s;
+            animation-fill-mode: both;
+        }
+
+        .hero-btn {
+            display: inline-block;
+            background: var(--white);
+            color: var(--sage-dark);
+            padding: 1.2rem 3rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 400;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            animation: fadeInUp 1s ease 0.4s;
+            animation-fill-mode: both;
+        }
+
+        .hero-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+        }
+
+        /* Section Headers */
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 3rem;
+            color: var(--sage-dark);
+            margin-bottom: 1rem;
+            font-weight: 400;
+        }
+
+        .section-header p {
+            font-size: 1.1rem;
+            color: var(--gray-light);
+            max-width: 600px;
+            margin: 0 auto;
+            font-weight: 300;
+        }
+
+        /* Benefits Section */
+        .benefits {
+            background: var(--white);
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+        }
+
+        .benefit-card {
+            text-align: center;
+            padding: 2rem;
+            transition: transform 0.3s;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .benefit-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .benefit-card h3 {
+            font-size: 1.5rem;
+            color: var(--sage-dark);
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        .benefit-card p {
+            color: var(--gray);
+            font-weight: 300;
+            line-height: 1.8;
+        }
+
+        /* Classes Section */
+        .classes {
+            background: var(--cream);
+        }
+
+        .classes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .class-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+        }
+
+        .class-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+        }
+
+        .class-card-header {
+            padding: 2rem;
+            background: linear-gradient(135deg, var(--sage-light), var(--sage));
+            color: var(--white);
+            text-align: center;
+        }
+
+        .class-card-header h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .class-card-header .duration {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        .class-card-body {
+            padding: 2rem;
+        }
+
+        .class-card-body p {
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        .class-features {
+            list-style: none;
+        }
+
+        .class-features li {
+            padding: 0.6rem 0;
+            color: var(--gray);
+            font-size: 0.95rem;
+            font-weight: 300;
+        }
+
+        .class-features li::before {
+            content: '✓';
+            color: var(--sage);
+            margin-right: 0.8rem;
+            font-weight: 500;
+        }
+
+        /* About Section */
+        .about {
+            background: var(--white);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-image {
+            text-align: center;
+        }
+
+        .about-image img {
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+            border: 8px solid var(--cream);
+        }
+
+        .about-text h3 {
+            font-size: 2.5rem;
+            color: var(--sage-dark);
+            margin-bottom: 1rem;
+            font-weight: 400;
+        }
+
+        .about-text .subtitle {
+            color: var(--pink);
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            font-style: italic;
+        }
+
+        .about-text p {
+            color: var(--gray);
+            line-height: 1.9;
+            margin-bottom: 1.5rem;
+            font-weight: 300;
+        }
+
+        .about-text .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: var(--sage);
+            color: var(--white);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 400;
+            transition: all 0.3s;
+            margin-top: 1rem;
+        }
+
+        .about-text .btn:hover {
+            background: var(--sage-dark);
+            transform: translateX(5px);
+        }
+
+        /* Testimonials */
+        .testimonials {
+            background: var(--cream);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .testimonial-card {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 1rem;
+            left: 2rem;
+            font-size: 6rem;
+            color: var(--sage-light);
+            font-family: 'Playfair Display', serif;
+            line-height: 1;
+            opacity: 0.3;
+        }
+
+        .testimonial-text {
+            color: var(--gray);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+            font-weight: 300;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            color: var(--sage-dark);
+            font-weight: 500;
+        }
+
+        .stars {
+            color: var(--pink);
+            margin-bottom: 1rem;
+        }
+
+        /* Booking Section */
+        .booking {
+            background: var(--white);
+        }
+
+        .booking-steps {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .step {
+            text-align: center;
+            padding: 1rem 2rem;
+            background: var(--cream);
+            border-radius: 15px;
+            min-width: 150px;
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: var(--sage);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 1.5rem;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .step p {
+            color: var(--gray);
+            font-size: 0.9rem;
+            font-weight: 300;
+        }
+
+        .class-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .modality-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+            display: none;
+        }
+
+        .modality-selector.active {
+            display: grid;
+        }
+
+        .modality-option {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 2px solid var(--beige-light);
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .modality-option:hover {
+            border-color: var(--pink);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        .modality-option.selected {
+            background: var(--pink);
+            border-color: var(--pink);
+            color: var(--white);
+        }
+
+        .modality-option.selected h4,
+        .modality-option.selected p {
+            color: var(--white);
+        }
+
+        .modality-option h4 {
+            color: var(--sage-dark);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .modality-option p {
+            color: var(--gray-light);
+            font-size: 0.85rem;
+            font-weight: 300;
+        }
+
+        .modality-icon {
+            font-size: 2rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .class-option {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 2px solid var(--beige-light);
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .class-option:hover {
+            border-color: var(--sage);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        .class-option.selected {
+            background: var(--sage);
+            border-color: var(--sage);
+            color: var(--white);
+        }
+
+        .class-option.selected h4,
+        .class-option.selected p {
+            color: var(--white);
+        }
+
+        .class-option h4 {
+            color: var(--sage-dark);
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .class-option p {
+            color: var(--gray-light);
+            font-size: 0.9rem;
+            font-weight: 300;
+        }
+
+        .class-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Calendar */
+        .calendar-container {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+            display: none;
+        }
+
+        .calendar-container.active {
+            display: block;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .calendar-header h3 {
+            color: var(--sage-dark);
+            font-size: 1.5rem;
+        }
+
+        .calendar-nav {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .calendar-nav button {
+            background: var(--sage);
+            color: var(--white);
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Lato', sans-serif;
+            font-weight: 400;
+            transition: all 0.3s;
+        }
+
+        .calendar-nav button:hover {
+            background: var(--sage-dark);
+        }
+
+        .selected-class-info {
+            background: linear-gradient(135deg, var(--sage-light), var(--pink-light));
+            padding: 1.2rem;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--white);
+        }
+
+        .time-slots {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 1rem;
+        }
+
+        .time-slot {
+            background: var(--cream);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 2px solid transparent;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .time-slot:hover:not(.booked) {
+            border-color: var(--sage);
+            background: var(--white);
+            transform: translateY(-2px);
+        }
+
+        .time-slot.selected {
+            background: var(--sage);
+            color: var(--white);
+            border-color: var(--sage);
+        }
+
+        .time-slot.booked {
+            background: var(--beige-light);
+            color: var(--gray-light);
+            cursor: not-allowed;
+            opacity: 0.5;
+        }
+
+        .time-slot .time {
+            font-weight: 500;
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .time-slot .spots {
+            font-size: 0.85rem;
+            opacity: 0.8;
+            font-weight: 300;
+        }
+
+        /* Booking Form */
+        .booking-form {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            display: none;
+        }
+
+        .booking-form.active {
+            display: block;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        .booking-form h3 {
+            color: var(--sage-dark);
+            margin-bottom: 2rem;
+            font-size: 1.8rem;
+            font-weight: 400;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--gray);
+            font-weight: 400;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid var(--beige-light);
+            border-radius: 10px;
+            font-family: 'Lato', sans-serif;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--sage);
+        }
+
+        .summary-box {
+            background: linear-gradient(135deg, var(--sage-light), var(--pink-light));
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            color: var(--white);
+        }
+
+        .summary-box p {
+            margin: 0.5rem 0;
+            font-weight: 300;
+        }
+
+        .summary-box strong {
+            font-weight: 500;
+        }
+
+        .btn-primary {
+            background: var(--sage);
+            color: var(--white);
+            padding: 1.2rem 3rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-family: 'Lato', sans-serif;
+            font-weight: 400;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary:hover {
+            background: var(--sage-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--gray);
+            padding: 1.2rem 3rem;
+            border: 2px solid var(--beige);
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-family: 'Lato', sans-serif;
+            font-weight: 400;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-left: 1rem;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--sage);
+            color: var(--sage);
+        }
+
+        /* CTA Section */
+        .cta {
+            background: linear-gradient(135deg, var(--sage) 0%, var(--pink) 100%);
+            padding: 5rem 2rem;
+            text-align: center;
+            color: var(--white);
+        }
+
+        .cta h2 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            font-weight: 400;
+        }
+
+        .cta p {
+            font-size: 1.2rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background: var(--white);
+            color: var(--sage-dark);
+            padding: 1.2rem 3rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 400;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: var(--white);
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        footer p {
+            opacity: 0.7;
+            font-weight: 300;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 20px;
+            max-width: 500px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .modal-content h3 {
+            color: var(--sage-dark);
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            font-weight: 400;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .hero {
+                background-attachment: scroll;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .about-image img {
+                width: 250px;
+                height: 250px;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                height: 100vh;
+                width: 70%;
+                max-width: 300px;
+                background: var(--white);
+                flex-direction: column;
+                padding: 6rem 2rem 2rem;
+                gap: 2rem;
+                box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+                transition: right 0.3s ease;
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .nav-links a {
+                font-size: 1.1rem;
+            }
+
+            .section-header h2 {
+                font-size: 2.2rem;
+            }
+
+            .whatsapp-float {
+                bottom: 20px;
+                right: 20px;
+                width: 55px;
+                height: 55px;
+            }
+
+            .whatsapp-float svg {
+                width: 30px;
+                height: 30px;
+            }
+
+            .progress-step-label {
+                font-size: 0.7rem;
+            }
+
+            .progress-step-circle {
+                width: 35px;
+                height: 35px;
+                font-size: 0.9rem;
+            }
+
+            /* Responsive gallery */
+            section[style*="grid-template-columns: 1fr 1fr"] > div {
+                grid-template-columns: 1fr !important;
+                height: auto !important;
+            }
+
+            section[style*="grid-template-columns: 1fr 1fr"] > div > div {
+                height: 400px !important;
+            }
+
+            section[style*="grid-template-columns: 1fr 1fr"] div[style*="left: 30px"] {
+                left: 20px !important;
+                right: 20px !important;
+                max-width: calc(100% - 40px) !important;
+            }
+
+            section[style*="grid-template-columns: 1fr 1fr"] div[style*="right: 30px"] {
+                right: 20px !important;
+                left: 20px !important;
+                max-width: calc(100% - 40px) !important;
+                text-align: left !important;
+            }
+        }
+
+        /* Live Class Banner */
+        .live-banner {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(135deg, #d9534f, #c9302c);
+            color: var(--white);
+            padding: 1.5rem;
+            text-align: center;
+            z-index: 1000;
+            display: none;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.2);
+            animation: slideUp 0.5s ease;
+        }
+
+        .live-banner.active {
+            display: block;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(100%);
+            }
+            to {
+                transform: translateY(0);
+            }
+        }
+
+        .live-banner h3 {
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .live-banner p {
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .live-banner .btn-join {
+            background: var(--white);
+            color: #d9534f;
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-right: 1rem;
+        }
+
+        .live-banner .btn-join:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .live-banner .btn-dismiss {
+            background: transparent;
+            color: var(--white);
+            padding: 1rem 2rem;
+            border: 2px solid var(--white);
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 15px rgba(255, 255, 255, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">MoveWithHi!!</div>
+            <div class="hamburger" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#inicio" onclick="closeMenu()" data-i18n="nav.home">Inicio</a></li>
+                <li><a href="#beneficios" onclick="closeMenu()" data-i18n="nav.benefits">Beneficios</a></li>
+                <li><a href="#clases" onclick="closeMenu()" data-i18n="nav.classes">Clases</a></li>
+                <li><a href="#sobre-nosotros" onclick="closeMenu()" data-i18n="nav.about">Sobre Nosotros</a></li>
+                <li><a href="#reservar" onclick="closeMenu()" data-i18n="nav.book">Reservar</a></li>
+                <li><a href="javascript:void(0)" onclick="showAdminLogin(); closeMenu();" style="color: var(--sage-dark); font-weight: 500;">Admin</a></li>
+                <li>
+                    <select onchange="changeLanguage(this.value)" id="languageSelector" style="background: transparent; border: 2px solid var(--sage); color: var(--sage-dark); padding: 0.5rem; border-radius: 20px; cursor: pointer; font-size: 0.9rem; font-family: 'Lato', sans-serif;">
+                        <option value="es">🇨🇷 ES</option>
+                        <option value="en">🇺🇸 EN</option>
+                    </select>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/50686138124?text=Hola%20Hillary!%20Me%20interesa%20conocer%20más%20sobre%20las%20clases%20de%20pilates" 
+       target="_blank" 
+       class="whatsapp-float"
+       title="Chatea con nosotros">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+    </a>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <h1 data-i18n="hero.title">Encuentra tu Equilibrio</h1>
+            <p data-i18n="hero.subtitle">Transforma tu cuerpo y mente con pilates. Fuerza, flexibilidad y bienestar en cada movimiento.</p>
+            <a href="#reservar" class="hero-btn" data-i18n="hero.cta">Reserva tu Primera Clase</a>
+        </div>
+        <!-- Decorative Pilates Illustration -->
+        <svg class="hero-illustration" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" style="position: absolute; bottom: 5%; right: 5%; width: 35%; opacity: 0.12; z-index: 0; pointer-events: none;">
+            <defs>
+                <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#9CAF88;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#E8B4B8;stop-opacity:1" />
+                </linearGradient>
+            </defs>
+            <!-- Woman in pilates pose -->
+            <ellipse cx="400" cy="520" rx="180" ry="15" fill="#9CAF88" opacity="0.3"/>
+            <!-- Head -->
+            <circle cx="400" cy="200" r="35" fill="url(#grad1)"/>
+            <!-- Body -->
+            <path d="M400,235 L400,380" stroke="url(#grad1)" stroke-width="12" stroke-linecap="round" fill="none"/>
+            <!-- Left arm extended -->
+            <path d="M400,260 Q320,280 280,320" stroke="url(#grad1)" stroke-width="10" stroke-linecap="round" fill="none"/>
+            <!-- Right arm extended -->
+            <path d="M400,260 Q480,280 520,320" stroke="url(#grad1)" stroke-width="10" stroke-linecap="round" fill="none"/>
+            <!-- Left leg -->
+            <path d="M400,380 Q380,450 360,520" stroke="url(#grad1)" stroke-width="11" stroke-linecap="round" fill="none"/>
+            <!-- Right leg -->
+            <path d="M400,380 Q420,450 440,520" stroke="url(#grad1)" stroke-width="11" stroke-linecap="round" fill="none"/>
+            <!-- Decorative elements -->
+            <circle cx="180" cy="120" r="6" fill="#9CAF88" opacity="0.5">
+                <animate attributeName="opacity" values="0.5;0.8;0.5" dur="3s" repeatCount="indefinite"/>
+            </circle>
+            <circle cx="620" cy="180" r="8" fill="#E8B4B8" opacity="0.5">
+                <animate attributeName="opacity" values="0.5;0.9;0.5" dur="4s" repeatCount="indefinite"/>
+            </circle>
+            <circle cx="220" cy="420" r="5" fill="#9CAF88" opacity="0.4">
+                <animate attributeName="opacity" values="0.4;0.7;0.4" dur="3.5s" repeatCount="indefinite"/>
+            </circle>
+            <circle cx="680" cy="360" r="7" fill="#E8B4B8" opacity="0.5">
+                <animate attributeName="opacity" values="0.5;0.8;0.5" dur="4.5s" repeatCount="indefinite"/>
+            </circle>
+        </svg>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits" id="beneficios">
+        <div class="container">
+            <div class="section-header">
+                <h2>Beneficios del Pilates</h2>
+                <p>Descubre cómo el pilates puede transformar tu vida</p>
+            </div>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <svg viewBox="0 0 100 100" style="width: 80px; height: 80px; margin-bottom: 1rem;">
+                        <defs>
+                            <linearGradient id="flex-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#E8B4B8;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#F5D6D9;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        <!-- Flexibility icon -->
+                        <circle cx="50" cy="30" r="8" fill="url(#flex-grad)"/>
+                        <path d="M50,38 Q45,50 40,65" stroke="url(#flex-grad)" stroke-width="4" fill="none" stroke-linecap="round"/>
+                        <path d="M50,38 Q55,50 60,65" stroke="url(#flex-grad)" stroke-width="4" fill="none" stroke-linecap="round"/>
+                        <path d="M50,48 Q35,45 25,50" stroke="url(#flex-grad)" stroke-width="3" fill="none" stroke-linecap="round"/>
+                        <path d="M50,48 Q65,45 75,50" stroke="url(#flex-grad)" stroke-width="3" fill="none" stroke-linecap="round"/>
+                        <circle cx="25" cy="50" r="3" fill="#E8B4B8"/>
+                        <circle cx="75" cy="50" r="3" fill="#E8B4B8"/>
+                    </svg>
+                    <h3>Flexibilidad</h3>
+                    <p>Mejora tu rango de movimiento y previene lesiones con ejercicios diseñados para elongar y fortalecer.</p>
+                </div>
+                <div class="benefit-card">
+                    <svg viewBox="0 0 100 100" style="width: 80px; height: 80px; margin-bottom: 1rem;">
+                        <defs>
+                            <linearGradient id="strength-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#9CAF88;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#C8D5B9;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        <!-- Strength icon -->
+                        <circle cx="50" cy="25" r="7" fill="url(#strength-grad)"/>
+                        <path d="M50,32 L50,55" stroke="url(#strength-grad)" stroke-width="5" stroke-linecap="round"/>
+                        <path d="M50,40 L35,50 L35,75" stroke="url(#strength-grad)" stroke-width="4" stroke-linecap="round"/>
+                        <path d="M50,40 L65,50 L65,75" stroke="url(#strength-grad)" stroke-width="4" stroke-linecap="round"/>
+                        <path d="M50,55 L42,75" stroke="url(#strength-grad)" stroke-width="4" stroke-linecap="round"/>
+                        <path d="M50,55 L58,75" stroke="url(#strength-grad)" stroke-width="4" stroke-linecap="round"/>
+                        <circle cx="35" cy="75" r="3" fill="#9CAF88"/>
+                        <circle cx="65" cy="75" r="3" fill="#9CAF88"/>
+                    </svg>
+                    <h3>Fuerza</h3>
+                    <p>Desarrolla músculos largos y tonificados sin volumen excesivo, fortaleciendo todo tu cuerpo de manera equilibrada.</p>
+                </div>
+                <div class="benefit-card">
+                    <svg viewBox="0 0 100 100" style="width: 80px; height: 80px; margin-bottom: 1rem;">
+                        <defs>
+                            <linearGradient id="posture-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#D4C4B0;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#E8DED2;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        <!-- Posture icon -->
+                        <line x1="50" y1="20" x2="50" y2="80" stroke="url(#posture-grad)" stroke-width="2" stroke-dasharray="3,3"/>
+                        <circle cx="50" cy="28" r="6" fill="url(#posture-grad)"/>
+                        <path d="M50,34 L50,55" stroke="url(#posture-grad)" stroke-width="4" stroke-linecap="round"/>
+                        <path d="M50,42 L38,48" stroke="url(#posture-grad)" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M50,42 L62,48" stroke="url(#posture-grad)" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M50,55 L45,75" stroke="url(#posture-grad)" stroke-width="4" stroke-linecap="round"/>
+                        <path d="M50,55 L55,75" stroke="url(#posture-grad)" stroke-width="4" stroke-linecap="round"/>
+                    </svg>
+                    <h3>Postura</h3>
+                    <p>Corrige desequilibrios musculares y mejora tu alineación para una postura elegante y saludable.</p>
+                </div>
+                <div class="benefit-card">
+                    <svg viewBox="0 0 100 100" style="width: 80px; height: 80px; margin-bottom: 1rem;">
+                        <defs>
+                            <linearGradient id="wellness-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#E8B4B8;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#9CAF88;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        <!-- Wellness/meditation icon -->
+                        <circle cx="50" cy="35" r="8" fill="url(#wellness-grad)"/>
+                        <path d="M50,43 L50,60" stroke="url(#wellness-grad)" stroke-width="4" stroke-linecap="round"/>
+                        <path d="M50,50 Q35,55 30,65" stroke="url(#wellness-grad)" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M50,50 Q65,55 70,65" stroke="url(#wellness-grad)" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M50,60 Q45,70 45,75" stroke="url(#wellness-grad)" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M50,60 Q55,70 55,75" stroke="url(#wellness-grad)" stroke-width="3" stroke-linecap="round"/>
+                        <!-- Meditation circles -->
+                        <circle cx="30" cy="25" r="2" fill="#E8B4B8" opacity="0.7">
+                            <animate attributeName="r" values="2;3;2" dur="2s" repeatCount="indefinite"/>
+                        </circle>
+                        <circle cx="70" cy="25" r="2" fill="#9CAF88" opacity="0.7">
+                            <animate attributeName="r" values="2;3;2" dur="2s" begin="0.5s" repeatCount="indefinite"/>
+                        </circle>
+                    </svg>
+                    <h3>Bienestar</h3>
+                    <p>Reduce el estrés, mejora la concentración y encuentra paz mental a través del movimiento consciente.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Image Gallery -->
+    <section style="background: var(--white); padding: 0;">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; height: 500px;">
+            <div style="background: url('pilates-reformer.png') center/cover; position: relative;">
+                <div style="position: absolute; bottom: 30px; left: 30px; background: rgba(156, 175, 136, 0.95); color: white; padding: 1.5rem 2rem; border-radius: 15px; max-width: 300px;">
+                    <h3 style="font-family: 'Playfair Display', serif; font-size: 1.8rem; margin-bottom: 0.5rem;">Equipamiento Profesional</h3>
+                    <p style="font-size: 0.95rem; margin: 0;">Contamos con reformers y accesorios de primera calidad</p>
+                </div>
+            </div>
+            <div style="background: url('pilates-foam-roller.png') center/cover; position: relative;">
+                <div style="position: absolute; bottom: 30px; right: 30px; background: rgba(232, 180, 184, 0.95); color: white; padding: 1.5rem 2rem; border-radius: 15px; max-width: 300px; text-align: right;">
+                    <h3 style="font-family: 'Playfair Display', serif; font-size: 1.8rem; margin-bottom: 0.5rem;">Clases Personalizadas</h3>
+                    <p style="font-size: 0.95rem; margin: 0;">Técnicas modernas para resultados efectivos</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Classes Section -->
+    <section class="classes" id="clases">
+        <div class="container">
+            <div class="section-header">
+                <h2>Nuestras Clases</h2>
+                <p>Encuentra la clase perfecta para ti</p>
+            </div>
+            <div class="classes-grid">
+                <div class="class-card">
+                    <div class="class-card-header">
+                        <h3>Pilates para Principiantes</h3>
+                        <p class="duration">45 minutos</p>
+                    </div>
+                    <div class="class-card-body">
+                        <p>Comienza tu viaje en el pilates aprendiendo los fundamentos y técnicas básicas en un ambiente acogedor.</p>
+                        <ul class="class-features">
+                            <li>Principios fundamentales del pilates</li>
+                            <li>Ejercicios de nivel básico</li>
+                            <li>Enfoque en técnica correcta</li>
+                            <li>Grupos pequeños y personalizados</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="class-card">
+                    <div class="class-card-header">
+                        <h3>Clase de Respiración</h3>
+                        <p class="duration">30 minutos</p>
+                    </div>
+                    <div class="class-card-body">
+                        <p>Aprende las técnicas respiratorias esenciales que son la base de toda práctica de pilates efectiva.</p>
+                        <ul class="class-features">
+                            <li>Respiración diafragmática</li>
+                            <li>Conexión mente-cuerpo</li>
+                            <li>Reducción del estrés</li>
+                            <li>Mejora la concentración</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="class-card">
+                    <div class="class-card-header">
+                        <h3>Clases de Barre</h3>
+                        <p class="duration">50 minutos</p>
+                    </div>
+                    <div class="class-card-body">
+                        <p>Combina ballet, pilates y yoga para tonificar y esculpir tu cuerpo con movimientos elegantes y efectivos.</p>
+                        <ul class="class-features">
+                            <li>Inspirado en ballet clásico</li>
+                            <li>Tonificación muscular completa</li>
+                            <li>Mejora postura y flexibilidad</li>
+                            <li>Cardio de bajo impacto</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="class-card">
+                    <div class="class-card-header">
+                        <h3>Pilates Intermedio</h3>
+                        <p class="duration">60 minutos</p>
+                    </div>
+                    <div class="class-card-body">
+                        <p>Desafía tu cuerpo con secuencias avanzadas y ejercicios más complejos para resultados extraordinarios.</p>
+                        <ul class="class-features">
+                            <li>Ejercicios de nivel avanzado</li>
+                            <li>Mayor intensidad y duración</li>
+                            <li>Uso de accesorios especializados</li>
+                            <li>Fortalecimiento profundo</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="sobre-nosotros" style="position: relative; overflow: hidden;">
+        <!-- Decorative background elements -->
+        <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg" style="position: absolute; top: 0; right: 0; width: 50%; height: 100%; opacity: 0.05; z-index: 0; pointer-events: none;">
+            <!-- Pilates mat illustration -->
+            <rect x="300" y="300" width="600" height="200" rx="10" fill="#9CAF88"/>
+            <!-- Pilates ball -->
+            <circle cx="900" cy="200" r="80" fill="#E8B4B8" opacity="0.7"/>
+            <circle cx="900" cy="200" r="60" fill="none" stroke="#D4C4B0" stroke-width="2" stroke-dasharray="5,5"/>
+            <!-- Resistance band curves -->
+            <path d="M200,500 Q400,450 600,500" stroke="#9CAF88" stroke-width="12" fill="none" opacity="0.6"/>
+            <path d="M200,550 Q400,600 600,550" stroke="#E8B4B8" stroke-width="10" fill="none" opacity="0.6"/>
+            <!-- Decorative dots -->
+            <circle cx="150" cy="150" r="8" fill="#9CAF88"/>
+            <circle cx="950" cy="550" r="10" fill="#E8B4B8"/>
+            <circle cx="250" cy="650" r="6" fill="#D4C4B0"/>
+        </svg>
+        <div class="container" style="position: relative; z-index: 1;">
+            <div class="about-content">
+                <div class="about-image">
+                    <img src="hillary-duran.jpeg" alt="Hillary Durán">
+                </div>
+                <div class="about-text">
+                    <h3>Hillary Durán</h3>
+                    <p class="subtitle">Instructora Certificada en Pilates Evidence - España</p>
+                    <p>Con certificación internacional en Pilates Evidence de España, Hillary ha dedicado su vida a ayudar a las personas a encontrar su mejor versión a través del movimiento consciente.</p>
+                    <p>Su enfoque combina la técnica clásica del pilates con conocimientos modernos de anatomía y biomecánica, creando clases que son tanto efectivas como transformadoras.</p>
+                    <p>Hillary cree que cada cuerpo es único y merece atención personalizada. Su pasión es guiar a cada alumno en su propio camino hacia el bienestar integral.</p>
+                    <a href="https://wa.me/50686138124?text=Hola%20Hillary!%20Me%20interesa%20conocer%20más%20sobre%20las%20clases%20de%20pilates" target="_blank" class="btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                        </svg>
+                        Contáctame por WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" style="position: relative;">
+        <div class="container">
+            <div class="section-header">
+                <h2>Lo que Dicen Nuestros Alumnos</h2>
+                <p>Historias reales de transformación</p>
+            </div>
+            
+            <!-- Add Review Button -->
+            <div style="text-align: center; margin-bottom: 3rem;">
+                <button onclick="openReviewModal()" class="btn" style="background: var(--sage); color: white; padding: 1rem 2.5rem; border: none; border-radius: 50px; cursor: pointer; font-size: 1.1rem; transition: all 0.3s;">
+                    ⭐ Deja tu Reseña
+                </button>
+            </div>
+
+            <!-- Reviews Grid -->
+            <div class="testimonials-grid" id="reviewsGrid">
+                <div class="testimonial-card">
+                    <div class="review-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                        <div class="stars">⭐⭐⭐⭐⭐</div>
+                        <span style="font-size: 0.85rem; color: var(--gray-light);">Hace 2 semanas</span>
+                    </div>
+                    <p class="testimonial-text">"Las clases con Hillary han cambiado mi vida. No solo mejoró mi postura, sino que encontré una paz mental que no tenía hace años. Totalmente recomendado."</p>
+                    <div style="display: flex; align-items: center; gap: 1rem; margin-top: 1.5rem;">
+                        <div style="width: 50px; height: 50px; border-radius: 50%; background: linear-gradient(135deg, var(--sage-light), var(--sage)); display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; font-size: 1.2rem;">M</div>
+                        <div>
+                            <p class="testimonial-author" style="margin: 0; font-weight: 600; color: var(--dark);">María González</p>
+                            <p style="margin: 0; font-size: 0.85rem; color: var(--gray);">Clase de Pilates Intermedio</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="review-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                        <div class="stars">⭐⭐⭐⭐⭐</div>
+                        <span style="font-size: 0.85rem; color: var(--gray-light);">Hace 1 mes</span>
+                    </div>
+                    <p class="testimonial-text">"Empecé sin experiencia y Hillary hizo que todo fuera fácil de entender. Ahora me siento más fuerte y flexible. Las clases son el mejor momento de mi semana."</p>
+                    <div style="display: flex; align-items: center; gap: 1rem; margin-top: 1.5rem;">
+                        <div style="width: 50px; height: 50px; border-radius: 50%; background: linear-gradient(135deg, var(--pink-light), var(--pink)); display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; font-size: 1.2rem;">A</div>
+                        <div>
+                            <p class="testimonial-author" style="margin: 0; font-weight: 600; color: var(--dark);">Ana Rodríguez</p>
+                            <p style="margin: 0; font-size: 0.85rem; color: var(--gray);">Pilates para Principiantes</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="review-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                        <div class="stars">⭐⭐⭐⭐⭐</div>
+                        <span style="font-size: 0.85rem; color: var(--gray-light);">Hace 3 semanas</span>
+                    </div>
+                    <p class="testimonial-text">"Después de años con dolor de espalda, finalmente encontré alivio con el pilates. Hillary es increíblemente profesional y atenta a cada detalle."</p>
+                    <div style="display: flex; align-items: center; gap: 1rem; margin-top: 1.5rem;">
+                        <div style="width: 50px; height: 50px; border-radius: 50%; background: linear-gradient(135deg, var(--beige-light), var(--beige)); display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; font-size: 1.2rem;">S</div>
+                        <div>
+                            <p class="testimonial-author" style="margin: 0; font-weight: 600; color: var(--dark);">Sofía Mora</p>
+                            <p style="margin: 0; font-size: 0.85rem; color: var(--gray);">Clase de Respiración</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Show More Reviews Button -->
+            <div style="text-align: center; margin-top: 3rem;" id="showMoreContainer">
+                <button onclick="loadMoreReviews()" style="background: transparent; color: var(--sage-dark); padding: 1rem 2rem; border: 2px solid var(--sage); border-radius: 50px; cursor: pointer; font-size: 1rem; transition: all 0.3s;">
+                    Ver Más Reseñas
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Review Modal -->
+    <div id="reviewModal" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.7); z-index: 10000; align-items: center; justify-content: center;">
+        <div style="background: var(--white); border-radius: 20px; padding: 3rem; max-width: 600px; width: 90%; max-height: 90vh; overflow-y: auto; position: relative;">
+            <button onclick="closeReviewModal()" style="position: absolute; top: 1.5rem; right: 1.5rem; background: transparent; border: none; font-size: 2rem; cursor: pointer; color: var(--gray); line-height: 1;">&times;</button>
+            
+            <h2 style="font-family: 'Playfair Display', serif; color: var(--sage-dark); margin-bottom: 1rem;">Comparte tu Experiencia</h2>
+            <p style="color: var(--gray); margin-bottom: 2rem;">Tu opinión es muy importante para nosotros y ayuda a otros a conocer MoveWithHi!!</p>
+
+            <form onsubmit="submitReview(event)" id="reviewForm">
+                <div style="margin-bottom: 1.5rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 500; color: var(--dark);">Tu Nombre *</label>
+                    <input type="text" id="reviewName" required style="width: 100%; padding: 1rem; border: 2px solid var(--beige-light); border-radius: 10px; font-size: 1rem;">
+                </div>
+
+                <div style="margin-bottom: 1.5rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 500; color: var(--dark);">Tipo de Clase *</label>
+                    <select id="reviewClass" required style="width: 100%; padding: 1rem; border: 2px solid var(--beige-light); border-radius: 10px; font-size: 1rem;">
+                        <option value="">Selecciona una clase</option>
+                        <option value="Pilates para Principiantes">Pilates para Principiantes</option>
+                        <option value="Clase de Respiración">Clase de Respiración</option>
+                        <option value="Clases de Barre">Clases de Barre</option>
+                        <option value="Pilates Intermedio">Pilates Intermedio</option>
+                    </select>
+                </div>
+
+                <div style="margin-bottom: 1.5rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 500; color: var(--dark);">Calificación *</label>
+                    <div id="starRating" style="font-size: 2.5rem; cursor: pointer; letter-spacing: 0.5rem;">
+                        <span onclick="setRating(1)" data-rating="1">☆</span>
+                        <span onclick="setRating(2)" data-rating="2">☆</span>
+                        <span onclick="setRating(3)" data-rating="3">☆</span>
+                        <span onclick="setRating(4)" data-rating="4">☆</span>
+                        <span onclick="setRating(5)" data-rating="5">☆</span>
+                    </div>
+                    <input type="hidden" id="reviewRating" required>
+                </div>
+
+                <div style="margin-bottom: 2rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 500; color: var(--dark);">Tu Reseña *</label>
+                    <textarea id="reviewText" required rows="5" placeholder="Cuéntanos sobre tu experiencia..." style="width: 100%; padding: 1rem; border: 2px solid var(--beige-light); border-radius: 10px; font-size: 1rem; font-family: 'Lato', sans-serif; resize: vertical;"></textarea>
+                </div>
+
+                <button type="submit" style="width: 100%; background: var(--sage); color: white; padding: 1.2rem; border: none; border-radius: 50px; font-size: 1.1rem; font-weight: 500; cursor: pointer; transition: all 0.3s;">
+                    Publicar Reseña
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Booking Section -->
+    <section class="booking" id="reservar">
+        <div class="container">
+            <div class="section-header">
+                <h2>Reserva tu Clase</h2>
+                <p>Comienza tu transformación hoy</p>
+            </div>
+
+            <!-- Breadcrumbs -->
+            <div class="breadcrumbs" id="breadcrumbs">
+                <div class="breadcrumb-container">
+                    <a href="#inicio" class="breadcrumb-item">Inicio</a>
+                    <span class="breadcrumb-separator">›</span>
+                    <a href="#reservar" class="breadcrumb-item">Reservar</a>
+                    <span class="breadcrumb-separator">›</span>
+                    <span class="breadcrumb-item active" id="currentStep">Tipo de Clase</span>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="progress-container" id="progressContainer">
+                <div class="progress-steps">
+                    <div class="progress-line">
+                        <div class="progress-line-fill" id="progressFill"></div>
+                    </div>
+                    <div class="progress-step active" id="step1">
+                        <div class="progress-step-circle">1</div>
+                        <div class="progress-step-label">Tipo de Clase</div>
+                    </div>
+                    <div class="progress-step" id="step2">
+                        <div class="progress-step-circle">2</div>
+                        <div class="progress-step-label">Modalidad</div>
+                    </div>
+                    <div class="progress-step" id="step3">
+                        <div class="progress-step-circle">3</div>
+                        <div class="progress-step-label">Día y Hora</div>
+                    </div>
+                    <div class="progress-step" id="step4">
+                        <div class="progress-step-circle">4</div>
+                        <div class="progress-step-label">Tus Datos</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="booking-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <p>Elige tu clase</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <p>Modalidad</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <p>Día y hora</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <p>Tus datos</p>
+                </div>
+            </div>
+
+            <div class="class-selector">
+                <div class="class-option" onclick="selectClass('principiantes', 'Pilates para Principiantes', '45 min')">
+                    <div class="class-icon">✨</div>
+                    <h4>Principiantes</h4>
+                    <p>45 minutos</p>
+                </div>
+                <div class="class-option" onclick="selectClass('respiracion', 'Clase de Respiración', '30 min')">
+                    <div class="class-icon">🌬️</div>
+                    <h4>Respiración</h4>
+                    <p>30 minutos</p>
+                </div>
+                <div class="class-option" onclick="selectClass('barre', 'Clases de Barre', '50 min')">
+                    <div class="class-icon">🩰</div>
+                    <h4>Barre</h4>
+                    <p>50 minutos</p>
+                </div>
+                <div class="class-option" onclick="selectClass('intermedio', 'Pilates Intermedio', '60 min')">
+                    <div class="class-icon">💪</div>
+                    <h4>Intermedio</h4>
+                    <p>60 minutos</p>
+                </div>
+            </div>
+
+            <div class="modality-selector" id="modalitySelector">
+                <h3 style="grid-column: 1/-1; text-align: center; color: var(--sage-dark); margin-bottom: 1rem; font-weight: 400;">Paso 2: Selecciona la Modalidad</h3>
+                <div class="modality-option" onclick="selectModality('individual', 'Clase Individual', '1 persona')">
+                    <div class="modality-icon">👤</div>
+                    <h4>Individual</h4>
+                    <p>Sesión privada 1-a-1</p>
+                </div>
+                <div class="modality-option" onclick="selectModality('personalizada', 'Clase Personalizada', '2-3 personas')">
+                    <div class="modality-icon">👥</div>
+                    <h4>Personalizada</h4>
+                    <p>Grupo pequeño 2-3</p>
+                </div>
+                <div class="modality-option" onclick="selectModality('grupo', 'Clase en Grupo', '4-6 personas')">
+                    <div class="modality-icon">👨‍👩‍👧‍👦</div>
+                    <h4>Grupo</h4>
+                    <p>Grupo mediano 4-6</p>
+                </div>
+                <div class="modality-option" onclick="selectModality('aula', 'Clase Abierta', '7+ personas')">
+                    <div class="modality-icon">🏛️</div>
+                    <h4>Aula Abierta</h4>
+                    <p>Clase grupal 7+</p>
+                </div>
+            </div>
+
+            <div class="calendar-container" id="calendarContainer">
+                <div class="calendar-header">
+                    <h3 id="currentDate"></h3>
+                    <div class="calendar-nav">
+                        <button onclick="changeDay(-1)">← Anterior</button>
+                        <button onclick="changeDay(1)">Siguiente →</button>
+                    </div>
+                </div>
+                <div class="selected-class-info">
+                    <strong>Clase seleccionada:</strong> <span id="selectedClassName"></span><br>
+                    <strong>Modalidad:</strong> <span id="selectedModalityName"></span>
+                </div>
+                <div class="time-slots" id="timeSlots"></div>
+            </div>
+
+            <div class="booking-form" id="bookingForm">
+                <h3>Completa tus Datos</h3>
+                <form onsubmit="submitBooking(event)">
+                    <div class="form-group">
+                        <label for="name">Nombre Completo</label>
+                        <input type="text" id="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Teléfono</label>
+                        <input type="tel" id="phone" required>
+                    </div>
+                    <div class="summary-box">
+                        <p><strong>Resumen de tu reserva:</strong></p>
+                        <p><strong>Clase:</strong> <span id="summaryClass"></span></p>
+                        <p><strong>Modalidad:</strong> <span id="summaryModality"></span></p>
+                        <p><strong>Fecha:</strong> <span id="summaryDate"></span></p>
+                        <p><strong>Hora:</strong> <span id="summaryTime"></span></p>
+                    </div>
+                    <button type="submit" class="btn-primary">Confirmar Reserva</button>
+                    <button type="button" class="btn-secondary" onclick="cancelBooking()">Cancelar</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta" style="position: relative; overflow: hidden;">
+        <!-- Background decorative illustration -->
+        <svg viewBox="0 0 1200 400" xmlns="http://www.w3.org/2000/svg" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0.1; z-index: 0;">
+            <!-- Multiple pilates figures in different poses -->
+            <!-- Figure 1 - Left -->
+            <g transform="translate(150,200)">
+                <ellipse cx="0" cy="80" rx="60" ry="8" fill="white" opacity="0.5"/>
+                <circle cx="0" cy="-20" r="15" fill="white"/>
+                <path d="M0,-5 L0,50" stroke="white" stroke-width="6" stroke-linecap="round"/>
+                <path d="M0,10 Q-30,20 -40,40" stroke="white" stroke-width="5" stroke-linecap="round"/>
+                <path d="M0,10 Q30,20 40,40" stroke="white" stroke-width="5" stroke-linecap="round"/>
+                <path d="M0,50 Q-15,65 -20,80" stroke="white" stroke-width="5" stroke-linecap="round"/>
+                <path d="M0,50 Q15,65 20,80" stroke="white" stroke-width="5" stroke-linecap="round"/>
+            </g>
+            <!-- Figure 2 - Center -->
+            <g transform="translate(600,200)">
+                <ellipse cx="0" cy="85" rx="70" ry="10" fill="white" opacity="0.5"/>
+                <circle cx="0" cy="-30" r="18" fill="white"/>
+                <path d="M0,-12 L0,55" stroke="white" stroke-width="7" stroke-linecap="round"/>
+                <path d="M0,15 Q-40,10 -55,25" stroke="white" stroke-width="6" stroke-linecap="round"/>
+                <path d="M0,15 Q40,10 55,25" stroke="white" stroke-width="6" stroke-linecap="round"/>
+                <path d="M0,55 Q-18,70 -25,85" stroke="white" stroke-width="6" stroke-linecap="round"/>
+                <path d="M0,55 Q18,70 25,85" stroke="white" stroke-width="6" stroke-linecap="round"/>
+            </g>
+            <!-- Figure 3 - Right -->
+            <g transform="translate(1050,200)">
+                <ellipse cx="0" cy="75" rx="55" ry="7" fill="white" opacity="0.5"/>
+                <circle cx="0" cy="-25" r="14" fill="white"/>
+                <path d="M0,-11 L0,45" stroke="white" stroke-width="5" stroke-linecap="round"/>
+                <path d="M0,8 Q-28,15 -38,35" stroke="white" stroke-width="4" stroke-linecap="round"/>
+                <path d="M0,8 Q28,15 38,35" stroke="white" stroke-width="4" stroke-linecap="round"/>
+                <path d="M0,45 Q-12,60 -18,75" stroke="white" stroke-width="5" stroke-linecap="round"/>
+                <path d="M0,45 Q12,60 18,75" stroke="white" stroke-width="5" stroke-linecap="round"/>
+            </g>
+            <!-- Floating circles -->
+            <circle cx="300" cy="100" r="5" fill="white" opacity="0.6">
+                <animate attributeName="cy" values="100;80;100" dur="3s" repeatCount="indefinite"/>
+            </circle>
+            <circle cx="900" cy="120" r="7" fill="white" opacity="0.6">
+                <animate attributeName="cy" values="120;100;120" dur="4s" repeatCount="indefinite"/>
+            </circle>
+            <circle cx="450" cy="300" r="4" fill="white" opacity="0.5">
+                <animate attributeName="cy" values="300;280;300" dur="3.5s" repeatCount="indefinite"/>
+            </circle>
+        </svg>
+        <h2 style="position: relative; z-index: 1;">¿Lista para Transformarte?</h2>
+        <p style="position: relative; z-index: 1;">Tu primera clase te está esperando. Comienza hoy tu camino hacia el bienestar.</p>
+        <a href="#reservar" class="cta-btn" style="position: relative; z-index: 1;">Reserva Ahora</a>
+    </section>
+
+    <!-- Live Class Banner -->
+    <div class="live-banner" id="liveBanner">
+        <h3>🔴 ¡Clase en Vivo Ahora! <span class="pulse" style="display: inline-block; width: 10px; height: 10px; background: white; border-radius: 50%; margin-left: 5px;"></span></h3>
+        <p id="liveBannerText">Hillary está dando clase en este momento</p>
+        <button class="btn-join pulse" onclick="joinLiveClass()">🎥 Unirme a la Clase</button>
+        <button class="btn-dismiss" onclick="dismissLiveBanner()">Cerrar</button>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>📍 San José, Costa Rica</p>
+        <p>📧 <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="97fef9f1f8d7faf8e1f2e0fee3fffffeb9f4f8fa">[email&#160;protected]</a> | 📱 +506 8613-8124</p>
+        <p style="margin-top: 2rem;">&copy; 2024 MoveWithHi!! - Todos los derechos reservados</p>
+        <p style="margin-top: 1rem; font-size: 0.85rem;">
+            <a href="admin-panel.html" style="color: var(--sage-dark); text-decoration: none; padding: 0.5rem 1rem; border: 1px solid var(--sage-dark); border-radius: 20px; display: inline-block; margin-top: 0.5rem;">
+                🔐 Acceso Administrador
+            </a>
+        </p>
+    </footer>
+
+    <!-- Modal -->
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <h3>¡Reserva Confirmada! ✨</h3>
+            <div id="modalMessage"></div>
+            <button class="btn-primary" onclick="closeModal()">Cerrar</button>
+        </div>
+    </div>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+        let currentDate = new Date();
+        let selectedSlot = null;
+        let selectedClass = null;
+        let selectedModality = null;
+        let currentProgressStep = 1;
+
+        // Hamburger Menu Functions
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            const hamburger = document.querySelector('.hamburger');
+            navLinks.classList.toggle('active');
+            hamburger.classList.toggle('active');
+        }
+
+        function closeMenu() {
+            const navLinks = document.getElementById('navLinks');
+            const hamburger = document.querySelector('.hamburger');
+            navLinks.classList.remove('active');
+            hamburger.classList.remove('active');
+        }
+
+        // Progress Bar and Breadcrumbs Functions
+        function updateProgress(step) {
+            currentProgressStep = step;
+            
+            const breadcrumbs = document.getElementById('breadcrumbs');
+            const currentStepText = document.getElementById('currentStep');
+            const stepNames = {
+                1: 'Tipo de Clase',
+                2: 'Modalidad',
+                3: 'Día y Hora',
+                4: 'Tus Datos'
+            };
+            
+            if (breadcrumbs && currentStepText) {
+                breadcrumbs.classList.add('active');
+                currentStepText.textContent = stepNames[step];
+            }
+            
+            const progressContainer = document.getElementById('progressContainer');
+            if (progressContainer) {
+                progressContainer.classList.add('active');
+            }
+            
+            for (let i = 1; i <= 4; i++) {
+                const stepElement = document.getElementById(`step${i}`);
+                if (stepElement) {
+                    stepElement.classList.remove('active', 'completed');
+                    
+                    if (i < step) {
+                        stepElement.classList.add('completed');
+                    } else if (i === step) {
+                        stepElement.classList.add('active');
+                    }
+                }
+            }
+            
+            const progressFill = document.getElementById('progressFill');
+            if (progressFill) {
+                const fillPercentage = ((step - 1) / 3) * 100;
+                progressFill.style.width = fillPercentage + '%';
+            }
+        }
+
+        const timeSlots = [
+            { time: '1:00 PM', spots: 5 },
+            { time: '2:00 PM', spots: 5 },
+            { time: '3:00 PM', spots: 5 },
+            { time: '4:00 PM', spots: 5 },
+            { time: '5:00 PM', spots: 5 },
+            { time: '6:00 PM', spots: 5 },
+            { time: '7:00 PM', spots: 5 },
+            { time: '8:00 PM', spots: 5 }
+        ];
+
+        function getBookings() {
+            return JSON.parse(localStorage.getItem('pilatesBookings') || '[]');
+        }
+
+        function saveBooking(booking) {
+            const bookings = getBookings();
+            bookings.push(booking);
+            localStorage.setItem('pilatesBookings', JSON.stringify(bookings));
+        }
+
+        function isSlotBooked(date, time, classType, modality) {
+            const bookings = getBookings();
+            const dateStr = date.toDateString();
+            return bookings.some(b => b.date === dateStr && b.time === time && b.classType === classType && b.modalityType === modality);
+        }
+
+        function selectClass(type, name, duration) {
+            selectedClass = { type, name, duration };
+            
+            document.querySelectorAll('.class-option').forEach(opt => opt.classList.remove('selected'));
+            event.target.closest('.class-option').classList.add('selected');
+            
+            updateProgress(2);
+            
+            // Show modality selector
+            document.getElementById('modalitySelector').classList.add('active');
+            document.getElementById('modalitySelector').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function selectModality(type, name, capacity) {
+            selectedModality = { type, name, capacity };
+            
+            document.querySelectorAll('.modality-option').forEach(opt => opt.classList.remove('selected'));
+            event.target.closest('.modality-option').classList.add('selected');
+            
+            updateProgress(3);
+            
+            // Show calendar
+            document.getElementById('calendarContainer').classList.add('active');
+            document.getElementById('selectedClassName').textContent = `${selectedClass.name} (${selectedClass.duration})`;
+            document.getElementById('selectedModalityName').textContent = `${selectedModality.name} (${selectedModality.capacity})`;
+            
+            updateDate();
+            generateTimeSlots();
+            
+            document.getElementById('calendarContainer').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function updateDate() {
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            const dateString = currentDate.toLocaleDateString('es-ES', options);
+            document.getElementById('currentDate').textContent = dateString.charAt(0).toUpperCase() + dateString.slice(1);
+        }
+
+        function generateTimeSlots() {
+            if (!selectedClass || !selectedModality) return;
+            
+            const container = document.getElementById('timeSlots');
+            container.innerHTML = '';
+
+            timeSlots.forEach((slot, index) => {
+                const slotDiv = document.createElement('div');
+                slotDiv.className = 'time-slot';
+                
+                const isBooked = isSlotBooked(currentDate, slot.time, selectedClass.type, selectedModality.type);
+                
+                if (isBooked) {
+                    slotDiv.classList.add('booked');
+                } else {
+                    slotDiv.onclick = () => selectTimeSlot(index);
+                }
+
+                slotDiv.innerHTML = `
+                    <div class="time">${slot.time}</div>
+                    <div class="spots">${isBooked ? 'Reservado' : `${slot.spots} espacios`}</div>
+                `;
+                
+                container.appendChild(slotDiv);
+            });
+        }
+
+        function selectTimeSlot(index) {
+            document.querySelectorAll('.time-slot').forEach(slot => slot.classList.remove('selected'));
+            
+            const slots = document.querySelectorAll('.time-slot');
+            slots[index].classList.add('selected');
+            selectedSlot = timeSlots[index];
+
+            updateProgress(4);
+
+            const dateString = currentDate.toLocaleDateString('es-ES', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+            document.getElementById('summaryClass').textContent = `${selectedClass.name} (${selectedClass.duration})`;
+            document.getElementById('summaryModality').textContent = `${selectedModality.name} (${selectedModality.capacity})`;
+            document.getElementById('summaryDate').textContent = dateString.charAt(0).toUpperCase() + dateString.slice(1);
+            document.getElementById('summaryTime').textContent = selectedSlot.time;
+
+            document.getElementById('bookingForm').classList.add('active');
+            document.getElementById('bookingForm').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function changeDay(direction) {
+            currentDate.setDate(currentDate.getDate() + direction);
+            updateDate();
+            generateTimeSlots();
+            
+            document.querySelectorAll('.time-slot').forEach(slot => slot.classList.remove('selected'));
+            selectedSlot = null;
+            document.getElementById('bookingForm').classList.remove('active');
+            
+            updateProgress(3);
+        }
+
+        function cancelBooking() {
+            document.getElementById('bookingForm').classList.remove('active');
+            document.querySelectorAll('.time-slot').forEach(slot => slot.classList.remove('selected'));
+            selectedSlot = null;
+            
+            updateProgress(3);
+        }
+
+        function submitBooking(event) {
+            event.preventDefault();
+
+            if (!selectedSlot || !selectedClass || !selectedModality) {
+                alert('Por favor completa todos los pasos de la reserva');
+                return;
+            }
+
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const dateString = currentDate.toLocaleDateString('es-ES', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+
+            const booking = {
+                name, email, phone,
+                classType: selectedClass.type,
+                className: selectedClass.name,
+                classDuration: selectedClass.duration,
+                modalityType: selectedModality.type,
+                modalityName: selectedModality.name,
+                modalityCapacity: selectedModality.capacity,
+                date: currentDate.toDateString(),
+                time: selectedSlot.time,
+                timestamp: new Date().toISOString()
+            };
+            saveBooking(booking);
+
+            // Save user's booking info to track they have a reservation
+            const myBookings = JSON.parse(localStorage.getItem('myBookings') || '[]');
+            myBookings.push({
+                email,
+                phone,
+                date: currentDate.toDateString(),
+                time: selectedSlot.time,
+                className: selectedClass.name,
+                timestamp: new Date().toISOString()
+            });
+            localStorage.setItem('myBookings', JSON.stringify(myBookings));
+
+            const whatsappMessage = `Hola Hillary! Quisiera confirmar mi reserva:%0A%0A` +
+                `👤 Nombre: ${name}%0A` +
+                `📧 Email: ${email}%0A` +
+                `📱 Teléfono: ${phone}%0A%0A` +
+                `📅 Clase: ${selectedClass.name} (${selectedClass.duration})%0A` +
+                `👥 Modalidad: ${selectedModality.name} (${selectedModality.capacity})%0A` +
+                `📆 Fecha: ${dateString.charAt(0).toUpperCase() + dateString.slice(1)}%0A` +
+                `🕐 Hora: ${selectedSlot.time}%0A%0A` +
+                `¡Gracias!`;
+
+            const message = `
+                <p style="margin-bottom: 1.5rem;">¡Hola ${name}! 🎉</p>
+                <p style="margin-bottom: 1rem;">Tu reserva ha sido confirmada:</p>
+                <p><strong>📋 Clase:</strong> ${selectedClass.name} (${selectedClass.duration})</p>
+                <p><strong>👥 Modalidad:</strong> ${selectedModality.name} (${selectedModality.capacity})</p>
+                <p><strong>📅 Fecha:</strong> ${dateString.charAt(0).toUpperCase() + dateString.slice(1)}</p>
+                <p><strong>🕐 Hora:</strong> ${selectedSlot.time}</p>
+                <p style="margin: 1.5rem 0;">Hemos enviado los detalles a <strong>${email}</strong></p>
+                <p style="margin-bottom: 1rem; padding: 1rem; background: #e8f5e9; border-radius: 10px; font-size: 0.95rem;">
+                    💡 <strong>Consejo:</strong> Cuando Hillary inicie la clase virtual, verás un banner rojo aquí en la página para unirte fácilmente.
+                </p>
+                <p style="margin-bottom: 1.5rem;">¡Te esperamos! 🧘‍♀️</p>
+                <a href="https://wa.me/50686138124?text=${whatsappMessage}" target="_blank" class="btn-primary" style="display: inline-block; text-decoration: none; margin-top: 1rem;">
+                    Confirmar por WhatsApp
+                </a>
+            `;
+
+            document.getElementById('modalMessage').innerHTML = message;
+            document.getElementById('modal').classList.add('active');
+
+            event.target.reset();
+            cancelBooking();
+            generateTimeSlots();
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.remove('active');
+        }
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const navLinks = document.getElementById('navLinks');
+            const hamburger = document.querySelector('.hamburger');
+            if (navLinks && hamburger) {
+                const isClickInsideNav = navLinks.contains(event.target);
+                const isClickOnHamburger = hamburger.contains(event.target);
+                
+                if (!isClickInsideNav && !isClickOnHamburger && navLinks.classList.contains('active')) {
+                    closeMenu();
+                }
+            }
+        });
+
+        // Admin functions
+        function showAdminLogin() {
+            window.location.href = 'admin-panel.html';
+        }
+
+        // Check for live classes
+        function checkLiveClasses() {
+            const rooms = JSON.parse(localStorage.getItem('activeRooms') || '[]');
+            const liveBanner = document.getElementById('liveBanner');
+            
+            if (rooms.length > 0) {
+                const latestRoom = rooms[rooms.length - 1];
+                
+                // Check if user has a booking for today
+                const hasBookingToday = checkUserHasBookingToday(latestRoom);
+                
+                if (hasBookingToday) {
+                    document.getElementById('liveBannerText').textContent = latestRoom.name;
+                    liveBanner.classList.add('active');
+                } else {
+                    // Don't show banner if user hasn't booked
+                    liveBanner.classList.remove('active');
+                }
+            } else {
+                liveBanner.classList.remove('active');
+            }
+        }
+
+        function checkUserHasBookingToday(room) {
+            // Get user's email from localStorage if they've made a booking
+            const bookings = JSON.parse(localStorage.getItem('pilatesBookings') || '[]');
+            const userBookings = JSON.parse(localStorage.getItem('myBookings') || '[]');
+            
+            // Check if user has any bookings for today
+            const today = new Date().toDateString();
+            const todayBookings = bookings.filter(b => b.date === today);
+            
+            // If there are bookings today and user has made at least one booking ever, show the class
+            // (Simplified: if someone has booked before, they can see live classes)
+            if (userBookings.length > 0 && todayBookings.length > 0) {
+                return true;
+            }
+            
+            // Alternative: Always show to anyone who visits (original behavior)
+            // Uncomment this line if you want everyone to see it:
+            // return true;
+            
+            // For now, only show if user has made a booking in this browser
+            return userBookings.length > 0;
+        }
+
+        function joinLiveClass() {
+            const rooms = JSON.parse(localStorage.getItem('activeRooms') || '[]');
+            if (rooms.length > 0) {
+                const latestRoom = rooms[rooms.length - 1];
+                window.open(latestRoom.jitsiUrl, '_blank');
+            }
+        }
+
+        function dismissLiveBanner() {
+            document.getElementById('liveBanner').classList.remove('active');
+        }
+
+        // Check for live classes every 10 seconds
+        checkLiveClasses();
+        setInterval(checkLiveClasses, 10000);
+
+        // Review System Functions
+        let selectedRating = 0;
+
+        function openReviewModal() {
+            document.getElementById('reviewModal').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeReviewModal() {
+            document.getElementById('reviewModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+            document.getElementById('reviewForm').reset();
+            selectedRating = 0;
+            updateStarDisplay();
+        }
+
+        function setRating(rating) {
+            selectedRating = rating;
+            document.getElementById('reviewRating').value = rating;
+            updateStarDisplay();
+        }
+
+        function updateStarDisplay() {
+            const stars = document.querySelectorAll('#starRating span');
+            stars.forEach((star, index) => {
+                if (index < selectedRating) {
+                    star.textContent = '⭐';
+                    star.style.color = '#FFD700';
+                } else {
+                    star.textContent = '☆';
+                    star.style.color = '#D4C4B0';
+                }
+            });
+        }
+
+        function submitReview(event) {
+            event.preventDefault();
+
+            if (selectedRating === 0) {
+                alert('Por favor selecciona una calificación de estrellas');
+                return;
+            }
+
+            const name = document.getElementById('reviewName').value;
+            const className = document.getElementById('reviewClass').value;
+            const rating = selectedRating;
+            const text = document.getElementById('reviewText').value;
+
+            const review = {
+                name,
+                className,
+                rating,
+                text,
+                timestamp: new Date().toISOString()
+            };
+
+            // Save review to localStorage
+            const reviews = JSON.parse(localStorage.getItem('pilatesReviews') || '[]');
+            reviews.unshift(review); // Add to beginning
+            localStorage.setItem('pilatesReviews', JSON.stringify(reviews));
+
+            // Close modal and reload reviews
+            closeReviewModal();
+            loadReviews();
+
+            // Show success message
+            alert('¡Gracias por tu reseña! 🌟\n\nTu opinión ha sido publicada exitosamente.');
+        }
+
+        function loadReviews() {
+            const reviews = JSON.parse(localStorage.getItem('pilatesReviews') || '[]');
+            const grid = document.getElementById('reviewsGrid');
+            
+            // Keep only the first 3 default reviews and add new ones
+            const defaultReviews = grid.innerHTML;
+            
+            if (reviews.length > 0) {
+                const newReviewsHTML = reviews.map(review => {
+                    const initial = review.name.charAt(0).toUpperCase();
+                    const stars = '⭐'.repeat(review.rating);
+                    const timeAgo = getTimeAgo(review.timestamp);
+                    const colors = ['var(--sage)', 'var(--pink)', 'var(--beige)', 'var(--sage-light)', 'var(--pink-light)'];
+                    const randomColor = colors[Math.floor(Math.random() * colors.length)];
+
+                    return `
+                        <div class="testimonial-card" style="animation: fadeInUp 0.5s ease;">
+                            <div class="review-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                                <div class="stars">${stars}</div>
+                                <span style="font-size: 0.85rem; color: var(--gray-light);">${timeAgo}</span>
+                            </div>
+                            <p class="testimonial-text">"${review.text}"</p>
+                            <div style="display: flex; align-items: center; gap: 1rem; margin-top: 1.5rem;">
+                                <div style="width: 50px; height: 50px; border-radius: 50%; background: ${randomColor}; display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; font-size: 1.2rem;">${initial}</div>
+                                <div>
+                                    <p class="testimonial-author" style="margin: 0; font-weight: 600; color: var(--dark);">${review.name}</p>
+                                    <p style="margin: 0; font-size: 0.85rem; color: var(--gray);">${review.className}</p>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                grid.innerHTML = newReviewsHTML + defaultReviews;
+            }
+        }
+
+        function getTimeAgo(timestamp) {
+            const now = new Date();
+            const reviewDate = new Date(timestamp);
+            const diffInSeconds = Math.floor((now - reviewDate) / 1000);
+
+            if (diffInSeconds < 60) return 'Hace unos segundos';
+            if (diffInSeconds < 3600) return `Hace ${Math.floor(diffInSeconds / 60)} minutos`;
+            if (diffInSeconds < 86400) return `Hace ${Math.floor(diffInSeconds / 3600)} horas`;
+            if (diffInSeconds < 604800) return `Hace ${Math.floor(diffInSeconds / 86400)} días`;
+            if (diffInSeconds < 2592000) return `Hace ${Math.floor(diffInSeconds / 604800)} semanas`;
+            return `Hace ${Math.floor(diffInSeconds / 2592000)} meses`;
+        }
+
+        function loadMoreReviews() {
+            // Could implement pagination here
+            alert('Ya estás viendo todas las reseñas disponibles. ¡Deja la tuya! 🌟');
+        }
+
+        // Load reviews on page load
+        loadReviews();
+
+        // Initialize progress when entering booking section
+        const bookingSection = document.getElementById('reservar');
+        if (bookingSection) {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting && currentProgressStep === 1 && !selectedClass) {
+                        updateProgress(1);
+                    }
+                });
+            }, { threshold: 0.3 });
+            
+            observer.observe(bookingSection);
+        }
+
+        // ==================== PWA FUNCTIONALITY ====================
+        
+        // Register Service Worker
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/service-worker.js')
+                    .then(registration => {
+                        console.log('✅ Service Worker registered successfully');
+                        
+                        // Request notification permission
+                        if ('Notification' in window && Notification.permission === 'default') {
+                            Notification.requestPermission();
+                        }
+                    })
+                    .catch(error => {
+                        console.log('❌ Service Worker registration failed:', error);
+                    });
+            });
+        }
+
+        // PWA Install Prompt
+        let deferredPrompt;
+        const installButton = document.createElement('button');
+        installButton.textContent = '📱 Instalar App';
+        installButton.style.cssText = `
+            display: none;
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            background: var(--sage);
+            color: white;
+            padding: 1rem 1.5rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            box-shadow: 0 4px 20px rgba(156, 175, 136, 0.4);
+            z-index: 998;
+            animation: pulse 2s infinite;
+        `;
+        document.body.appendChild(installButton);
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            installButton.style.display = 'block';
+        });
+
+        installButton.addEventListener('click', async () => {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                const { outcome } = await deferredPrompt.userChoice;
+                console.log(`User response to install prompt: ${outcome}`);
+                deferredPrompt = null;
+                installButton.style.display = 'none';
+            }
+        });
+
+        window.addEventListener('appinstalled', () => {
+            console.log('✅ PWA installed successfully!');
+            installButton.style.display = 'none';
+        });
+
+        // ==================== MULTI-LANGUAGE ====================
+        
+        const translations = {
+            es: {
+                'nav.home': 'Inicio',
+                'nav.benefits': 'Beneficios',
+                'nav.classes': 'Clases',
+                'nav.about': 'Sobre Nosotros',
+                'nav.book': 'Reservar',
+                'hero.title': 'Encuentra tu Equilibrio',
+                'hero.subtitle': 'Transforma tu cuerpo y mente con pilates. Fuerza, flexibilidad y bienestar en cada movimiento.',
+                'hero.cta': 'Reserva tu Primera Clase'
+            },
+            en: {
+                'nav.home': 'Home',
+                'nav.benefits': 'Benefits',
+                'nav.classes': 'Classes',
+                'nav.about': 'About Us',
+                'nav.book': 'Book',
+                'hero.title': 'Find Your Balance',
+                'hero.subtitle': 'Transform your body and mind with pilates. Strength, flexibility and wellness in every movement.',
+                'hero.cta': 'Book Your First Class'
+            }
+        };
+
+        function changeLanguage(lang) {
+            localStorage.setItem('language', lang);
+            
+            // Update all elements with data-i18n attribute
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key]) {
+                    element.textContent = translations[lang][key];
+                }
+            });
+
+            // Update HTML lang attribute
+            document.documentElement.lang = lang === 'es' ? 'es-CR' : 'en-US';
+        }
+
+        // Load saved language
+        const savedLang = localStorage.getItem('language') || 'es';
+        document.getElementById('languageSelector').value = savedLang;
+        if (savedLang !== 'es') {
+            changeLanguage(savedLang);
+        }
+
+        // ==================== OFFLINE DETECTION ====================
+        
+        function updateOnlineStatus() {
+            if (!navigator.onLine) {
+                const offlineBanner = document.createElement('div');
+                offlineBanner.id = 'offlineBanner';
+                offlineBanner.style.cssText = `
+                    position: fixed;
+                    top: 80px;
+                    left: 50%;
+                    transform: translateX(-50%);
+                    background: #ff9800;
+                    color: white;
+                    padding: 1rem 2rem;
+                    border-radius: 10px;
+                    z-index: 9999;
+                    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+                `;
+                offlineBanner.textContent = '📡 Sin conexión - Modo offline';
+                document.body.appendChild(offlineBanner);
+            } else {
+                const banner = document.getElementById('offlineBanner');
+                if (banner) banner.remove();
+            }
+        }
+
+        window.addEventListener('online', updateOnlineStatus);
+        window.addEventListener('offline', updateOnlineStatus);
+        updateOnlineStatus();
+
+    </script>
+</body>
+</html>

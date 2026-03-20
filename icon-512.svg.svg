@@ -1,0 +1,42 @@
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="gradient512" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#9CAF88;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#E8B4B8;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="512" height="512" fill="url(#gradient512)" rx="100"/>
+  
+  <!-- Pilates figure -->
+  <g transform="translate(256, 256)">
+    <!-- Head -->
+    <circle cx="0" cy="-100" r="45" fill="white" opacity="0.95"/>
+    
+    <!-- Body -->
+    <path d="M0,-55 L0,80" stroke="white" stroke-width="30" stroke-linecap="round" opacity="0.95"/>
+    
+    <!-- Left arm -->
+    <path d="M0,-25 Q-65,-10 -90,25" stroke="white" stroke-width="25" stroke-linecap="round" opacity="0.95"/>
+    
+    <!-- Right arm -->
+    <path d="M0,-25 Q65,-10 90,25" stroke="white" stroke-width="25" stroke-linecap="round" opacity="0.95"/>
+    
+    <!-- Left leg -->
+    <path d="M0,80 Q-20,120 -30,145" stroke="white" stroke-width="26" stroke-linecap="round" opacity="0.95"/>
+    
+    <!-- Right leg -->
+    <path d="M0,80 Q20,120 30,145" stroke="white" stroke-width="26" stroke-linecap="round" opacity="0.95"/>
+  </g>
+  
+  <!-- Decorative circles -->
+  <circle cx="100" cy="100" r="15" fill="white" opacity="0.3"/>
+  <circle cx="412" cy="120" r="20" fill="white" opacity="0.3"/>
+  <circle cx="140" cy="400" r="12" fill="white" opacity="0.3"/>
+  <circle cx="430" cy="370" r="18" fill="white" opacity="0.3"/>
+  
+  <!-- Text -->
+  <text x="256" y="440" font-family="Arial, sans-serif" font-size="52" font-weight="bold" fill="white" text-anchor="middle" opacity="0.95">MoveWithHi!!</text>
+  <text x="256" y="480" font-family="Arial, sans-serif" font-size="28" fill="white" text-anchor="middle" opacity="0.8">Pilates Studio</text>
+</svg>

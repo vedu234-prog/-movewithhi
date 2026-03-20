@@ -1,0 +1,35 @@
+<svg width="192" height="192" viewBox="0 0 192 192" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#9CAF88;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#E8B4B8;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="192" height="192" fill="url(#gradient)" rx="40"/>
+  
+  <!-- Pilates figure -->
+  <g transform="translate(96, 96)">
+    <!-- Head -->
+    <circle cx="0" cy="-40" r="18" fill="white" opacity="0.95"/>
+    
+    <!-- Body -->
+    <path d="M0,-22 L0,30" stroke="white" stroke-width="12" stroke-linecap="round" opacity="0.95"/>
+    
+    <!-- Left arm -->
+    <path d="M0,-10 Q-25,-5 -35,10" stroke="white" stroke-width="10" stroke-linecap="round" opacity="0.95"/>
+    
+    <!-- Right arm -->
+    <path d="M0,-10 Q25,-5 35,10" stroke="white" stroke-width="10" stroke-linecap="round" opacity="0.95"/>
+    
+    <!-- Left leg -->
+    <path d="M0,30 Q-8,45 -12,55" stroke="white" stroke-width="10" stroke-linecap="round" opacity="0.95"/>
+    
+    <!-- Right leg -->
+    <path d="M0,30 Q8,45 12,55" stroke="white" stroke-width="10" stroke-linecap="round" opacity="0.95"/>
+  </g>
+  
+  <!-- Text -->
+  <text x="96" y="165" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="white" text-anchor="middle" opacity="0.95">MoveWithHi!!</text>
+</svg>
